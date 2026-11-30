@@ -1,26 +1,26 @@
-CREATE EXTENSION IF NOT EXISTS pgcrypto; 
-
 CREATE TABLE users(
-user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+userid SERIAL PRIMARY KEY,
 username VARCHAR(50),
 email VARCHAR(100),
-full_name VARCHAR(100),
+fullname VARCHAR(100),
 created_at TIMESTAMP
 );
+
 SELECT * FROM users;
 
 CREATE TABLE posts(
-post_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-user_id INT,
+postid SERIAL PRIMARY KEY,
+userid INT,
 content TEXT,
 created_at TIMESTAMP
 );
+
 SELECT * FROM posts;
 
 CREATE TABLE comments(
-comment_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-post_id INT,
-user_id INT,
+commentid SERIAL PRIMARY KEY,
+postid INT,
+userid INT,
 comment_text TEXT,
 created_at TIMESTAMP
 );
@@ -28,55 +28,54 @@ created_at TIMESTAMP
 SELECT * FROM comments;
 
 CREATE TABLE likes(
-like_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-post_id INT,
-user_id INT,
+likeid SERIAL PRIMARY KEY,
+postid INT,
+userid INT,
 created_at TIMESTAMP
 );
 
 SELECT * FROM likes;
 
-INSERT INTO users(username,email,full_name) VALUES
+INSERT INTO users(username,email,fullname) VALUES
 ('Vivie','vivie@gmail.com','Vivian Kimathi'),
-('brian',  'brian@gmail.com',  'Brian Otieno'),
-('carol',  'carol@gmail.com',  'Carol Mwangi'),
-('david',  'david@gmail.com',  'David Kimani'),
-('esther', 'esther@gmail.com', 'Esther Njeri');
+('Kamau','kamau@gmail.com','Kamau Ndegwa'),
+('Anita','anita@gmail.com','Anita Moha'),
+('Brian','brian@gmail.com','Brian Tululu'),
+('Angellah','angellah@gmail.com','Angellah Kanjabi');
 
-INSERT INTO posts (user_id, content) VALUES
-(1, 'Hello world, my first post!'),
-(1, 'Learning PostgreSQL today'),
-(2, 'Anyone up for football this weekend?'),
-(2, 'Just finished a great book on databases'),
-(3, 'Coffee in Nairobi is unbeatable'),
-(4, 'Starting my new job on Monday!'),
-(5, 'Weekend hike was amazing'),
-(3, 'Looking for a good laptop recommendation'),
-(5, 'Sunset views from Ngong Hills'),
-(4, 'Built my first REST API today');
+INSERT INTO posts(userid,content) VALUES
+(1,'Hello world, my first post!'),
+(2,'Learning PostgreSQL is fun.'),
+(3,'Nairobi weather is lovely today.'),
+(4,'Just finished a great book.'),
+(5,'Anyone up for a coding meetup?'),
+(1,'Sharing my favourite recipe.'),
+(2,'Weekend hiking plans.'),
+(3,'Throwback to last year''s trip.');
 
-INSERT INTO comments (post_id, user_id, comment_text) VALUES
-(2, 1, 'Welcome to the platform!'),
-(1, 2, 'Great start, Alice.'),
-(1, 3, 'Looking forward to more posts.'),
-(8, 5, 'SQL is fun once it clicks.'),
-(3, 1, 'Count me in!'),
-(3, 4, 'What time are we playing?'),
-(7, 1, 'Which book was it?'),
-(5, 5, 'Agreed, best coffee ever.'),
-(6, 3, 'Congratulations, Amina!'),
-(8, 1, 'Beautiful photos.'),
-(9, 4, 'Wow, what a view.'),
-(9, 5, 'I need to go there soon.');
+INSERT INTO comments(postid, userid, comment_text) VALUES
+(8,5,'Welcome to the platform!'),
+(7,4,'Great first post.'),
+(6,3,'SQL is powerful indeed.'),
+(5,2,'Enjoy the sunshine!'),
+(4,1,'Which book was it?'),
+(3,2,'Count me in.'),
+(2,3,'Where will it be held?'),
+(1,4,'Please share the recipe.'),
+(5,6,'Have fun on the trail'),
+(4,3,'Beautiful memories');
 
-INSERT INTO likes (post_id, user_id) VALUES
-(1, 2), (1, 3), (1, 4), (1, 5), (1, 6),
-(3, 1), (3, 3), (3, 5),
-(5, 1), (5, 2),
-(6, 1),
-(7, 2),
-(9, 1),
-(2, 4);
+INSERT INTO likes(postid,userid) VALUES
+(8,5),
+(7,4),
+(6,3),
+(5,2),
+(4,1),
+(3,3),
+(2,5),
+(1,6),
+(6,1),
+(4,2);
 
 
 /*Task 4*/
